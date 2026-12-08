@@ -1,0 +1,27 @@
+# Secrets: commit the .env.example files instead
+.env
+
+# Dart / Flutter
+.dart_tool/
+build/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+
+# Android
+**/android/local.properties
+**/android/.gradle/
+**/android/app/build/
+**/android/build/
+**/android/.cxx/
+
+# Linux desktop (Flutter ephemeral)
+**/linux/flutter/ephemeral/
+
+# Go
+server/smcp
+
+# misc
+.DS_Store

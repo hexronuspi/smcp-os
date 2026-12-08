@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMCP — Private family messaging & safety</title>
+<meta name="description" content="SMCP is an open-source, end-to-end encrypted family messenger with consensual safety features.">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="bar"></div>
+<nav><b>SMCP</b><a class="btn" href="https://github.com/hexronuspi/smcp/releases">Get the app</a></nav>
+
+<header class="hero">
+  <p class="tag fade">Private family messaging &amp; safety</p>
+  <h1><span class="line"><span>Your family, safe.</span></span><span class="line"><span>Your words, <i>private.</i></span></span></h1>
+  <p class="sub fade">One app to talk to the people you love and know they're okay, without anyone else listening in. Not even us.</p>
+  <span class="cue fade">Scroll</span>
+</header>
+
+<section class="story"><p class="say">Most apps can read your messages. SMCP can't. Every chat is locked on your phone before it leaves, and the server only ever sees noise.</p></section>
+
+<section class="features">
+  <div class="track">
+    <h2 class="intro">Everything your family needs.<br><span>Nothing it doesn't.</span></h2>
+    <article><em>01</em><h3>Private by design</h3><p>End-to-end encrypted chats, one-on-one and in groups. Your keys never leave your phone.</p></article>
+    <article><em>02</em><h3>Photos &amp; voice, sealed</h3><p>Media is encrypted before it's uploaded and deleted from the relay as soon as it's delivered.</p></article>
+    <article><em>03</em><h3>No passwords</h3><p>A 6-digit PIN on its own secure keypad, plus 9 recovery words created on your phone.</p></article>
+    <article><em>04</em><h3>Invite-only circle</h3><p>Family members join with single-use invite codes. One device, one account.</p></article>
+    <article><em>05</em><h3>Guardian view</h3><p>Location, signal, motion and battery, sealed so only your guardian can read them.</p></article>
+    <article><em>06</em><h3>SOS &amp; fall detection</h3><p>Emergency alerts go out the moment a fall is detected or help is needed.</p></article>
+    <article><em>07</em><h3>Battery smart</h3><p>It notices when you're still and slows down, then wakes up the moment you move.</p></article>
+    <article><em>08</em><h3>Works offline</h3><p>Keeps up to 7 days of updates and syncs them as soon as you're back online.</p></article>
+  </div>
+</section>
+
+<section class="sec">
+  <p class="tag">What it sends</p>
+  <h2 class="big"><b id="total">0</b> safety signals. <span>Nothing else.</span></h2>
+  <div class="deck">
+    <div class="side"><p class="cnt"><b>0</b> / 44 signals</p><ol class="rail"></ol></div>
+    <div class="stage"></div>
+  </div>
+</section>
+
+<section class="sec dark enc">
+  <p class="tag">How it's sealed</p>
+  <h2 class="big">Locked on the phone. <span>Opened only by the guardian.</span></h2>
+  <div class="flow"><p class="story-line" aria-live="polite"></p>
+  <div class="pipe"><span class="dot"></span>
+    <div class="st"><em>01 · Phone</em><code class="pt">{"lat":28.6139,"bat":78}</code><small>Reading taken</small></div>
+    <div class="st"><em>02 · Sealed</em><code class="ct">x9Qe7+Lm2Vb0aKpZ4tR/wY1cN8sHj3uD</code><small>X25519 + XSalsa20-Poly1305 sealed box</small></div>
+    <div class="st"><em>03 · Server</em><code class="ct">Fh2kP0+qZr8LmW1xv7YcT4nB9sJe3uAo</code><small>Stores ciphertext only</small></div>
+    <div class="st"><em>04 · Guardian</em><code class="pt">{"lat":28.6139,"bat":78}</code><small>The only key that opens it</small></div>
+  </div></div>
+  <div class="kpis">
+    <div><b>256-bit</b><span>encryption keys</span></div>
+    <div><b data-n="0">0</b><span>private keys ever leave the phone</span></div>
+    <div><b data-n="1">1</b><span>person can open it: the guardian</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <p class="tag">Battery</p>
+  <h2 class="big">Sleeps when you do. <span>Wakes when you move.</span></h2>
+  <div class="kpis">
+    <div><b class="save" data-n="0">0</b><b>%</b><span>fewer wake-ups than fixed polling</span></div>
+    <div><b>20 s</b><span>sampling while moving</span></div>
+    <div><b>5 min</b><span>sampling when still</span></div>
+    <div><b>3 min</b><span>between batched uploads</span></div>
+  </div>
+  <figure class="fig" id="hour">
+    <figcaption class="head"><span>One hour, sample by sample</span><span><b class="n">0</b> samples · fixed 20 s polling would take 180</span></figcaption>
+    <div class="plot"><div class="states"></div><svg viewBox="0 0 3600 100" preserveAspectRatio="none" aria-hidden="true"><path class="tk"/></svg><i class="ph"></i></div>
+    <div class="xax"></div>
+  </figure>
+  <figure class="fig" id="day">
+    <figcaption class="head"><span>A modeled day · cumulative samples</span><span>Scroll or hover</span></figcaption>
+    <p class="story-line" aria-live="polite"></p>
+    <div class="plot"></div>
+    <div class="xax"></div>
+    <p class="note">Modeled from the app's sampling rules: asleep 00–07, commutes at 08 and 18, active the rest of the day.</p>
+  </figure>
+</section>
+
+<section class="sec dark">
+  <p class="tag">Offline</p>
+  <h2 class="big">No signal? <span>Nothing is lost.</span></h2>
+  <div class="kpis">
+    <div><b data-n="7">7</b><b> days</b><span>kept on the phone, encrypted</span></div>
+    <div><b data-n="200">200</b><span>readings per upload batch</span></div>
+    <div><b data-n="0">0</b><span>duplicates, retries are dropped</span></div>
+  </div>
+  <figure class="fig" id="queue">
+    <figcaption class="head"><span>Readings waiting on the phone · modeled 4 hours while moving</span><span>Scroll or hover</span></figcaption>
+    <p class="story-line" aria-live="polite"></p>
+    <div class="plot"></div>
+    <div class="xax"></div>
+  </figure>
+</section>
+
+<section class="sec">
+  <div class="lat">
+    <div>
+      <p class="tag">Speed</p>
+      <h2 class="big">~320 ms. <span>Phone to guardian.</span></h2>
+      <p class="sub">Average end-to-end delivery, encryption included.</p>
+      <p class="story-line" aria-live="polite"></p>
+      <div class="ping"><span>Phone</span><div class="wire"><i></i></div><span>Guardian</span></div>
+      <p class="note">Pulse shown at real speed: 320 ms per trip.</p>
+    </div>
+    <div class="gauge">
+      <svg viewBox="0 0 200 112" aria-hidden="true"><path class="trk" d="M16 100a84 84 0 0 1 168 0" pathLength="100"/><path class="val" d="M16 100a84 84 0 0 1 168 0" pathLength="100"/><text x="16" y="111">0</text><text x="184" y="111" text-anchor="end">1 s</text></svg>
+      <p><b class="lms">320</b><span>ms average</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="story"><p class="say">Nothing hidden. Safety features are always visible on the phone, always consented, and always open source.</p></section>
+
+<section class="stats">
+  <div><b data-n="0">0</b><span>passwords sent to the server</span></div>
+  <div><b data-n="6">6</b><span>digit PIN, on its own keypad</span></div>
+  <div><b data-n="9">9</b><span>recovery words, made on your phone</span></div>
+  <div><b data-n="7">7</b><span>days of offline buffer</span></div>
+</section>
+
+<section class="cta">
+  <h2 class="say">Built for the people you love.</h2>
+  <a class="btn big" href="https://github.com/hexronuspi/smcp/releases">Download for Android</a>
+</section>
+
+<footer><span>© 2026 <a href="https://www.celestimperium.com/">Celest Imperium</a></span><span><a href="mailto:hello@celestimperium.com">hello@celestimperium.com</a> · <a href="https://github.com/hexronuspi/smcp">GitHub</a></span></footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Server",
+      "type": "dart",
+      "request": "launch",
+      "program": "server/bin/server.dart",
+      "cwd": "server"
+    },
+    {
+      "name": "SMCP (Linux)",
+      "type": "dart",
+      "request": "launch",
+      "program": "apps/smcp/lib/main.dart",
+      "cwd": "apps/smcp",
+      "deviceId": "linux",
+      "args": ["--dart-define-from-file=.env"]
+    }
+  ],
+  "compounds": [
+    { "name": "Server + App", "configurations": ["Server", "SMCP (Linux)"] }
+  ]
+}
